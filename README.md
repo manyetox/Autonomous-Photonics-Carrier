@@ -84,7 +84,7 @@ The planned evaluation is organised around six questions:
 
 These questions are intended to map directly onto measurable experiments. Results will only be reported after the relevant mechanical, electronic, localisation, and optical-control subsystems have been implemented and experimentally characterised.
 
-> **Design-evolution note:** the earliest research framing included an on-carrier screw-and-flexure fine-positioning stage and UWB ranging. Those ideas belong to the earlier design direction and are **not core Platform V2 subsystems**. Platform V2 instead focuses on a modular mobile carrier using wheel encoding, bottom optical flow, inertial sensing, planned overhead visual localisation, and later optical feedback. Fine optomechanical correction can be evaluated as a separate layer if required.
+> **Design-evolution note:** the earliest research framing included an on-carrier screw-and-flexure fine-positioning stage and UWB ranging. Those ideas belong to the earlier design direction and are **not core Platform V2 subsystems**. Platform V2 instead focuses on a modular mobile carrier using wheel encoding, bottom optical flow, inertial sensing, overhead visual localisation, and later optical feedback. Fine optomechanical correction can be evaluated as a separate layer if required.
 
 ## Working Platform V2 architecture
 
@@ -102,14 +102,16 @@ flowchart LR
     ENC --> WHEEL["Wheel angle / odometry"]
     MDI --> IMU["Inertial orientation / motion"]
 
-    CAM["Overhead camera + fiducials<br/>planned system layer"] --> HOST["Host perception + experiment software<br/>planned"]
+    CAM["Overhead camera and fiducials"] --> HOST["Host software for tracking and experiment control"]
     HOST --> MB
 
-    REL --> FUSION["Pose estimation / sensor fusion<br/>planned"]
+    REL --> FUSION["Planned fusion of camera and onboard sensor data"]
     WHEEL --> FUSION
     IMU --> FUSION
     CAM --> FUSION
 ```
+
+The diagram shows the V2 boards alongside the host software. The V3 station uses the overhead camera to track carrier position and heading in table coordinates.
 
 The V2 redesign deliberately separates functions across small PCBs. This makes the system easier to manufacture, debug, replace, and revise than V1's dense integrated board.
 
@@ -151,7 +153,7 @@ The V2 architecture moved away from putting every possible function on one carri
 - **Modularity:** sensor and motor electronics can be revised without remanufacturing the controller.
 - **Debuggability:** faults can be isolated board-by-board.
 - **Lower manufacturing risk:** smaller boards and fewer tightly coupled subsystems.
-- **Sensor strategy:** PAW3395 relative optical tracking, MA730 wheel angle, BNO086 inertial data, and planned overhead fiducials provide complementary information without retaining UWB as a core requirement.
+- **Sensor strategy:** PAW3395 relative optical tracking, MA730 wheel angle, BNO086 inertial data, and overhead fiducials provide complementary information without retaining UWB as a core requirement.
 - **Fine alignment separation:** the mobile base focuses on coarse positioning and repeatability. Very fine optical correction can be implemented as a separate optomechanical layer instead of forcing stepper/flexure hardware into every mobile carrier.
 - **Cost and repeatability:** the architecture is intended to scale to multiple carriers, so unnecessary per-carrier complexity matters.
 
@@ -234,7 +236,7 @@ The intended estimation hierarchy is complementary rather than relying on a sing
 4. **Overhead fiducials:** the V3 station uses the overhead camera to measure carrier position and heading in table coordinates.
 5. **Optical feedback:** experimental signals can eventually be incorporated into the control loop so the carrier optimises the *optical result*, not only geometric pose.
 
-Prototype IMU/optical-flow positioning firmware has been developed in the project. Global localisation, encoder integration, multi-carrier coordination, and optical-feedback optimisation remain development work; measured positioning performance has not yet been published.
+Prototype IMU/optical-flow positioning firmware has been developed in the project. Encoder integration, multi-carrier coordination and optical-feedback optimisation remain in development. Quantitative positioning results have yet to be published.
 
 ## Research measurements this platform is intended to support
 

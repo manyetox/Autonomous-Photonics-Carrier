@@ -26,9 +26,11 @@ A stop request ends queued moves and lens sequences. Cancelling a tool call requ
 
 Use measured carrier IDs, positions, focal lengths, offsets, headings and footprint clearances. Check the [example track length](../docs/platform-v3.md#station-and-optical-bench) against the usable camera area. Configure the sensor with a frame source and reference image for magnification measurements. Log entries use JSON Lines and include the trial label and tool results.
 
-## Host architecture goals
+## Overhead tracking
 
-- **Global perception:** overhead camera calibration, fiducial/AprilTag detection, carrier identification, and global x/y/yaw pose.
+The V3 station identifies carriers by their fiducials and uses the calibrated overhead camera to measure each visible carrier’s x and y coordinates and heading in the table frame.
+
+## Host architecture goals
 - **Pose fusion:** combine camera, wheel angle, PAW3395 relative motion, and BNO086 (V2) or LSM6DSO (V3) information with explicit uncertainty handling.
 - **Motion planning/control:** convert target table poses into carrier trajectories while handling obstacles and multiple carriers.
 - **Experiment model:** represent optical components, carrier identities, and desired experimental topology.

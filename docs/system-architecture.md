@@ -17,7 +17,7 @@ No single low-cost sensor is expected to remain accurate under every condition. 
 - **MA730 wheel encoders** — direct wheel-angle measurement; useful for local odometry but sensitive to slip and wheel/mechanical errors.
 - **PAW3395 optical flow** — relative motion against the tabletop; can detect motion that wheel odometry does not explain and can reduce dependence on wheel geometry.
 - **BNO086 IMU** — inertial orientation/dynamics; useful for yaw/short-term motion context but can drift if treated as the only absolute reference.
-- **Overhead fiducial camera (planned)** — global absolute pose reference and recovery source.
+- **Overhead fiducial camera** — the V3 station tracks each visible carrier’s position and heading in table coordinates. These measurements provide an absolute reference for onboard odometry.
 - **Optical experiment signal (future)** — closes the loop on the experimental objective itself rather than pose alone.
 
 The fusion algorithm is intentionally not fixed in hardware. An EKF, factor-graph approach, complementary estimator, or experiment-specific optimiser can be evaluated later against the same sensor suite.
@@ -68,12 +68,11 @@ V2 is built around a low-voltage battery-powered carrier. The mainboard provides
 
 ## Scope boundaries
 
-The following are intentionally outside the present completed-hardware claim:
+Overhead tracking is operational. The [V3 station software](../firmware/platform-v3/README.md) remains unpublished, and the following items still require development or validation.
 
 - final carrier chassis and optical post adapter;
 - production-ready battery enclosure/charger;
 - complete sensor-fusion firmware;
-- overhead-camera perception software;
 - multi-carrier coordination;
 - automatic closed-loop optical alignment;
 - validated positioning-performance numbers.

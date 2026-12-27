@@ -35,7 +35,7 @@ Change in estimated or physical pose over time without an intended command. Drif
 
 ## Ground truth
 
-The planned overhead fiducial camera is the natural external reference for planar motion, but it should be calibrated and its own uncertainty reported. A high-resolution camera estimate is still a measurement system, not absolute truth.
+The V3 station uses the calibrated overhead camera to track fiducials and measure planar position and heading. Report the camera’s measurement uncertainty whenever its readings serve as a reference for evaluating onboard odometry.
 
 For selected tests, independent mechanical references (ruler/linear stage/dial indicator/precision fixture) can be useful to validate the camera calibration.
 
