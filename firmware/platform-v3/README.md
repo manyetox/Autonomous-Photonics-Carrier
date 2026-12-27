@@ -1,6 +1,6 @@
 # Platform V3 firmware and station
 
-The V3 firmware and desktop station are unpublished. The [MCP server interface](../../software/README.md) requires a running station for robot control. The station handles camera tracking, Bluetooth LE connections and closed-loop motion.
+The V3 firmware and desktop station are unpublished. The [MCP server](../../software/station-mcp/README.md) requires a running station for robot control. The station handles camera tracking, Bluetooth LE connections and closed-loop motion.
 
 The motor/IMU board uses the **LSM6DSO** (LSM6DSOTR). The [V2 Agent v2.4 firmware](../platform-v2/agent-v2.4/README.md) targets the BNO086 and cannot drive this IMU.
 

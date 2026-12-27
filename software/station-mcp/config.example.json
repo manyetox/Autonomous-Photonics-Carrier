@@ -1,0 +1,35 @@
+{
+  "station_url": "http://127.0.0.1:8765",
+  "min_separation_mm": 85,
+  "spacing_checks": "warn",
+  "max_camera_age_s": 1.0,
+  "keep_out": [
+    {"name": "target", "xy_mm": [50, 148], "radius_mm": 45},
+    {"name": "sensor", "xy_mm": [710, 148], "radius_mm": 45}
+  ],
+  "goal": {"timeout_s": 60, "tolerance_mm": 4, "min_tolerance_mm": 2, "heading_tolerance_deg": 3, "speed_percent": 40,
+           "approach_mm": 35},
+  "optics": {
+    "target_xy_mm": [80, 148],
+    "sensor_xy_mm": [680, 148],
+    "min_lens_gap_mm": 95,
+    "min_end_gap_mm": 60,
+    "max_lateral_mm": 30,
+    "lenses": [
+      {"name": "L1", "robot": "V3-000000000001", "focal_mm": 50, "lens_offset_mm": [0, 0], "facing_deg": 0},
+      {"name": "L2", "robot": "V3-000000000002", "focal_mm": 100, "lens_offset_mm": [0, 0], "facing_deg": 0},
+      {"name": "L3", "robot": "V3-000000000003", "focal_mm": 75, "lens_offset_mm": [0, 0], "facing_deg": 0}
+    ]
+  },
+  "sensor": {
+    "source": "http://raspberrypi.local:8080/snapshot.jpg",
+    "pixel_um": 1.12,
+    "binning": 2,
+    "reference_image": "target-reference.png",
+    "reference_mm_per_px": 0.005,
+    "magnification_range": [0.3, 2.5],
+    "min_match_score": 0.5,
+    "save_frames": true
+  },
+  "log_dir": "runs"
+}

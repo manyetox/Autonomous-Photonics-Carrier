@@ -30,7 +30,7 @@ Send newline-terminated commands through that firmware's serial console:
 
 ## V3 station tools (MCP)
 
-Read the [station tool guide](software/README.md). Only use tools exposed by the connected server. Check identity, connection and tracking with `list_robots` before sending absolute targets with `move_robot` or `turn_robot`. Inspect `reached`, `error_mm` and `warnings` after each move. Spacing warnings permit motion by default. Use `stop_robot` or `stop_all` to stop.
+Read the [station tool guide](software/station-mcp/README.md). Only use tools exposed by the connected server. Check identity, connection and tracking with `list_robots` before sending absolute targets with `move_robot` or `turn_robot`. Inspect `reached`, `error_mm` and `warnings` after each move. Spacing warnings permit motion by default. Use `stop_robot` or `stop_all` to stop.
 
 With optics configured, inspect `describe_bench`, calculate positions with `solve_layout`, then use `move_lenses` and inspect `not_reached` for each lens. Use `measure_image` only with a configured sensor. Report missing capabilities explicitly.
 

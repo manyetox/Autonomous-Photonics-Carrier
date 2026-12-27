@@ -4,6 +4,8 @@
 
 The project test record reports **94 passing unit tests** and **21 end-to-end checks** over Streamable HTTP with three virtual carriers. The end-to-end run exercised robot discovery, lens assembly, changes in magnification, individual moves, turns and stopping. Image measurements used synthetic frames. The Windows launcher, Open WebUI connection, real sensor and physical robots still need testing with this server.
 
+The [unit tests](../software/station-mcp/tests/test_station_mcp.py) run without the station. The [end-to-end script](../software/station-mcp/tests/e2e_virtual_station.py) requires three simulated carriers. See the [test instructions](../software/station-mcp/README.md#tests).
+
 ### Interpreting a run
 
 - Record the requested and measured pose, tracking state, tolerance, elapsed time and final error for each move. A robot can stop as soon as it enters the tolerance circle.

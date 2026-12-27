@@ -1,0 +1,47 @@
+{
+  "station_url": "http://127.0.0.1:8765",
+  "workspace_mm": {
+    "x": [
+      0,
+      420
+    ],
+    "y": [
+      0,
+      297
+    ]
+  },
+  "min_separation_mm": 60,
+  "goal": {
+    "timeout_s": 60,
+    "tolerance_mm": 4
+  },
+  "optics": {
+    "target_xy_mm": [
+      20,
+      150
+    ],
+    "sensor_xy_mm": [
+      400,
+      150
+    ],
+    "min_lens_gap_mm": 62,
+    "min_end_gap_mm": 38,
+    "lenses": [
+      {
+        "name": "L1",
+        "robot": "V3-0000000000A0",
+        "focal_mm": 31.7
+      },
+      {
+        "name": "L2",
+        "robot": "V3-0000000000A2",
+        "focal_mm": 63.3
+      },
+      {
+        "name": "L3",
+        "robot": "V3-0000000000A1",
+        "focal_mm": 47.5
+      }
+    ]
+  }
+}

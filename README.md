@@ -16,6 +16,8 @@ Each carrier moves an optical component across a tabletop. The research question
 
 ## V3 agent tools (MCP)
 
+[Station MCP 0.1.0](software/station-mcp/README.md) · [Windows setup](software/station-mcp/README.md#set-up-windows) · [Example configuration](software/station-mcp/config.example.json) · [Tests](software/station-mcp/README.md#tests)
+
 **Open WebUI** is the harness selected for comparing open-weight and closed-weight models, including Claude via the Anthropic API. Each model will call the same tools through one [Model Context Protocol (MCP) server](software/README.md). The model translates an experiment goal into tool calls. The V3 station tracks carriers with an overhead camera and controls their movements over Bluetooth Low Energy.
 
 ```mermaid
@@ -34,7 +36,7 @@ flowchart TD
 
 For example, an agent can ask `solve_layout` for a 1× image, pass the calculated positions to `move_lenses`, then check the measured positions before calling `measure_image`. A successful tool call can still report `reached: false`. Spacing and workspace checks warn by default, so the operator must verify clearances.
 
-**Test coverage** · The [December test record](docs/validation.md) reports 94 unit tests and 21 end-to-end checks with three simulated carriers. Image tests used synthetic frames. Physical MCP trials and the Open WebUI comparison are still pending. The [V3 station and firmware](firmware/platform-v3/README.md) and MCP source package are unpublished.
+**Test coverage** · The [December test record](docs/validation.md) reports 94 unit tests and 21 end-to-end checks with three simulated carriers. Image tests used synthetic frames. Physical MCP trials and the Open WebUI comparison are still pending. The unit tests run independently. Robot control and end-to-end tests require the separate [V3 station](firmware/platform-v3/README.md). The station and V3 firmware remain unpublished.
 
 ### Earlier experiments
 
@@ -182,7 +184,8 @@ Autonomous-Photonics-Carrier/
 │   ├── platform-v2/agent-v2.4/       # Published V2 firmware and client
 │   ├── platform-v3/                  # V3 firmware publication status
 │   └── preliminary/                  # Original scaffold retained
-├── software/                        # V3 station interface and MCP tool guide
+├── software/
+│   └── station-mcp/                 # V3 MCP server, example configuration and tests
 ├── docs/                            # Architecture, methods, validation, manufacturing notes
 ├── data/                            # Experimental-data conventions; no results claimed yet
 ├── media/                           # Image/video placeholders
