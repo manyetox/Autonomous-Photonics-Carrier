@@ -49,7 +49,7 @@ Early encoder exploration considered discrete magnets and Hall sensors. The curr
 
 ## Platform V3: lower-cost inertial sensing
 
-V2 is now a working prototype, including motors, BNO086 and PAW3395; magnetic encoders remain untested while components are being ordered. V3 development replaces the BNO086 with **STMicroelectronics LSM6DS3**, as shown in the 27 October schematic discussion. The motivation is reduced component cost; no quantified cost saving or V3 performance result is claimed yet.
+V2 is now a working prototype, including motors, BNO086 and PAW3395; magnetic encoders remain untested while components are being ordered. V3 development replaces the BNO086 with **STMicroelectronics LSM6DSO**, fitted as LSM6DSOTR and confirmed on 27 December 2026. The motivation is reduced component cost; no quantified cost saving or V3 performance result is claimed yet.
 
 V3 requires a revised IMU circuit and firmware driver/orientation estimator. Keep the V2 sources as a reproducible baseline and track the imported MDI-R3.0 and OFS-R2.2 development revisions separately. See [V3 development notes](platform-v3.md).
 

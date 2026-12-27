@@ -4,9 +4,13 @@ This file intentionally records unresolved items rather than hiding them.
 
 ## Working V2; V3 in development
 
-The author confirms V2 works, including motors, BNO086 and PAW3395. Full autonomous operation and measured positioning performance remain to be demonstrated. V3 adopts the lower-cost LSM6DS3 and requires separate hardware/firmware validation.
+The author confirms V2 works, including motors, BNO086 and PAW3395. Full autonomous operation and measured positioning performance remain to be demonstrated. V3 adopts the lower-cost LSM6DSO and requires separate hardware/firmware validation.
 
-## Magnetic encoders remain untested
+## V3 motion and imaging
+
+The [MCP tests](validation.md) used simulated carriers and synthetic images. Path warnings allow motion by default. A final heading can add a 35 mm approach segment, even for a short change in lens position. Check this segment for conflicts with neighbouring carriers. End-to-end optical accuracy and real-world stopping distances remain unmeasured in these tests.
+
+## V2 magnetic encoders
 
 MA730 encoder testing is delayed by component-ordering issues. PAW3395 optical flow has been verified, but its calibration and surface/height/speed sensitivity still need quantitative documentation.
 

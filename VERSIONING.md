@@ -8,7 +8,7 @@ A **Platform** version describes the overall system architecture.
 
 - **Platform V1** — integrated/monolithic carrier electronics.
 - **Platform V2** — working modular carrier with BNO086; magnetic encoders untested.
-- **Platform V3** — next generation in development, adopting the lower-cost STMicroelectronics LSM6DS3. See [`docs/platform-v3.md`](docs/platform-v3.md).
+- **Platform V3** — next generation in development, adopting the lower-cost STMicroelectronics LSM6DSO. See [`docs/platform-v3.md`](docs/platform-v3.md).
 
 A daughterboard revision does **not** create a new platform generation.
 

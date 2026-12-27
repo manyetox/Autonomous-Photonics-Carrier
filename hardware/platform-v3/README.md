@@ -1,10 +1,10 @@
 # Platform V3 — development hardware
 
-Imported from the author's `new files.zip` on 29 October 2026. V3 development replaces the V2 BNO086 with the lower-cost STMicroelectronics LSM6DS3.
+Imported from the author's `new files.zip` on 29 October 2026. V3 development replaces the V2 BNO086 with the lower-cost STMicroelectronics LSM6DSO. The fitted part is **LSM6DSOTR**, although the original KiCad files and component list retain the `LSM6DS3` symbol.
 
 | Board | Supplied revision | State |
 |---|---|---|
-| [Motor driver + IMU](motor-driver-imu/MDI-R3.0/README.md) | MDI-R3.0; PCB marked V3.0 | LSM6DS3, two-layer design; unvalidated |
+| [Motor driver + IMU](motor-driver-imu/MDI-R3.0/README.md) | MDI-R3.0; PCB marked V3.0 | LSM6DSO, two-layer design; unvalidated |
 | [Optical flow](optical-flow/OFS-R2.2/README.md) | OFS-R2.2; PCB marked V2.2 | PAW3395 revision supplied with V3 work; unvalidated revision |
 
 The optical board's V2.2 marking is a board revision, not a carrier generation. PAW3395 operation was verified on the V2 prototype; this does not independently validate the revised OFS-R2.2 board.
@@ -17,4 +17,4 @@ The supplied Gerber and drill outputs are in each board’s `fabrication/supplie
 
 Editor history, backups, local settings, old Gerber directories and unverified older STEP models from the archive were not copied into V3. Earlier V2 design files remain unchanged.
 
-V3 firmware is [pending](../../firmware/platform-v3/README.md). The published [Agent v2.4 firmware](../../firmware/platform-v2/agent-v2.4/README.md) is for V2 BNO086 hardware.
+V3 firmware is [unpublished](../../firmware/platform-v3/README.md). The published [Agent v2.4 firmware](../../firmware/platform-v2/agent-v2.4/README.md) is for V2 BNO086 hardware.

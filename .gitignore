@@ -17,6 +17,11 @@ Thumbs.db
 __pycache__/
 *.pyc
 
+# Station MCP server: local configuration, environment and run logs
+software/station-mcp/config.json
+software/station-mcp/.venv/
+software/station-mcp/**/runs/
+
 # Local test builds
 .build-tools/
 motion-test

@@ -1,10 +1,10 @@
 # Autonomous-Photonics-Carrier
 
-**A source-available mobile robotics platform for autonomous and reconfigurable free-space photonics experiments.**
+**Mobile robots for reconfigurable free-space optics**
 
-This repository contains the electronics, fabrication files, preliminary embedded firmware, and research documentation for my UCL Electrical and Electronic Engineering third-year BEng project. The carrier is intended to move standard optical hardware around a tabletop, estimate its own motion from complementary sensors, and ultimately support closed-loop optical experiment setup and alignment.
+Each carrier moves an optical component across a tabletop. The research question is whether a group of carriers can rebuild an optical setup and use camera feedback to bring it into alignment. This is my third-year BEng project in Electronic and Electrical Engineering at UCL.
 
-> **Project status — 29 October 2026:** **Platform V2 works**, including the motors, BNO086 IMU, and PAW3395 optical-flow sensor. The **MA730 magnetic encoders remain untested because of component-ordering delays**. **Platform V3 is now in development**, replacing the BNO086 with a lower-cost **STMicroelectronics LSM6DS3**. V3 hardware and firmware validation, full multi-sensor autonomy, and quantitative positioning experiments remain in progress. See the [V3 development notes](docs/platform-v3.md).
+> **27 December 2026** · The [V3 agent tools](#v3-agent-tools-mcp) now support robot motion, lens placement and image measurement in simulation. The [V3 hardware notes](docs/platform-v3.md) identify the fitted IMU as the **LSM6DSOTR**. Positioning accuracy and optical repeatability still need to be quantified.
 
 <p align="center">
   <img src="media/V2-real-media.jpeg" width="42%" alt="Partially assembled Platform V2 carrier — front view">
@@ -12,17 +12,48 @@ This repository contains the electronics, fabrication files, preliminary embedde
   <img src="media/V2-real-back-media.jpeg" width="42%" alt="Partially assembled Platform V2 carrier — rear view">
 </p>
 
-<p align="center"><em>Platform V2 photographed during assembly. V2 has since been reported working; magnetic-encoder testing is still awaiting components. These photographs show V2, not the developing V3.</em></p>
+<p align="center"><em>Front and rear views of Platform V2 during assembly. Its motors, BNO086 IMU and PAW3395 optical-flow sensor were tested on the prototype.</em></p>
 
-## Read this first: platform versions are not board revisions
+## V3 agent tools (MCP)
 
-The carrier now has **three platform generations**, with V3 under development:
+**Open WebUI** is the harness selected for comparing open-weight and closed-weight models, including Claude via the Anthropic API. Each model will call the same tools through one [Model Context Protocol (MCP) server](software/README.md). The model translates an experiment goal into tool calls. The V3 station tracks carriers with an overhead camera and controls their movements over Bluetooth Low Energy.
+
+```mermaid
+flowchart TD
+    A["Model in Open WebUI"] -->|Streamable HTTP| B["Station MCP server · port 8766"]
+    B -->|Local HTTP API| C["V3 station · port 8765"]
+    D["Overhead camera"] -->|Measured poses| C
+    C -->|Bluetooth LE| E["V3 carriers"]
+```
+
+| Task | Tools | Requires |
+|---|---|---|
+| Read poses, move, turn or stop carriers | `list_robots`, `move_robot`, `turn_robot`, `stop_robot`, `stop_all` | V3 station |
+| Inspect the bench, solve a thin-lens layout and place lenses | `describe_bench`, `solve_layout`, `move_lenses` | Optics configuration |
+| Estimate focus and magnification | `measure_image` | Sensor configuration and a reference image for magnification |
+
+For example, an agent can ask `solve_layout` for a 1× image, pass the calculated positions to `move_lenses`, then check the measured positions before calling `measure_image`. A successful tool call can still report `reached: false`. Spacing and workspace checks warn by default, so the operator must verify clearances.
+
+**Test coverage** · The [December test record](docs/validation.md) reports 94 unit tests and 21 end-to-end checks with three simulated carriers. Image tests used synthetic frames. Physical MCP trials and the Open WebUI comparison are still pending. The [V3 station and firmware](firmware/platform-v3/README.md) and MCP source package are unpublished.
+
+### Earlier experiments
+
+| Date | Interface and model | What ran |
+|---|---|---|
+| 28 Oct 2026 | Open WebUI via local Ollama | Qwen3-VL 8B and Gemma 4 26B used the V2 Python tools. |
+| 3 and 17 Nov 2026 | Open WebUI via API | DeepSeek Flash and DeepSeek V4.1 Flash used the V2 tools on the respective dates. |
+| 19 Nov 2026 | Codex with GPT-6.1 Sol | A Python controller planned a route around a gear using A\*, corrected the carrier’s path in short steps and achieved LED overlap in one V2 trial. |
+| 8–13 Dec 2026 | Claude desktop app | Claude controlled V3 through the station dashboard before the MCP server was introduced. |
+
+These runs used different interfaces. They provide development history and cannot establish a performance ranking.
+
+## Platform generations and board revisions
 
 | System generation | Meaning | Status |
 |---|---|---|
 | **Platform V1** | First integrated/monolithic autonomous-photonics carrier electronics | Historical, validated, superseded by V2 |
-| **Platform V2** | Modular carrier with BNO086 IMU | Working prototype; magnetic encoders still untested |
-| **Platform V3** | Next carrier generation with lower-cost LSM6DS3 IMU | In development; see [V3 notes](docs/platform-v3.md) |
+| **Platform V2** | Modular carrier with BNO086 IMU | Working prototype. [Agent v2.4](firmware/platform-v2/agent-v2.4/README.md) published. |
+| **Platform V3** | LSM6DSO IMU and Bluetooth LE station | [Hardware snapshot](docs/platform-v3.md) available. MCP tested in simulation. |
 
 The numbers on individual V2 PCBs are **board-local revisions**, not new carrier generations. For example, **OFS-R2.1.1** means *Optical-Flow Sensor board revision 2.1.1*; it is still part of **Platform V2**. The same applies to **MB-R2.1**, **MDI-R2.0**, and **ENC-R1.0**.
 
@@ -40,11 +71,11 @@ The project is being developed as an experimental research platform rather than 
 
 > **Can a self-propelled optical post-holder module combine mobile positioning, multi-sensor localisation, and optical feedback to autonomously reconstruct and align repeatable free-space photonics experiments?**
 
-The current evaluation is organised around six questions:
+The planned evaluation is organised around six questions:
 
 1. **Coarse positioning accuracy and repeatability** — How accurately can a carrier reach a commanded planar pose \((x, y, \psi)\), and how closely can it return to that pose over repeated trials? How are the results affected by approach direction, travel distance, wheel slip, payload, and table-surface conditions?
 2. **Stationary stability** — How much translational and angular drift occurs while the carrier remains stationary on its wheels? How are the results affected by motor-hold strategy, payload centre of mass, battery voltage, and measurement duration?
-3. **Localisation and sensor fusion** — What accuracy and robustness can be achieved using the MA730 wheel encoders, PAW3395 optical-flow sensor, BNO086 (V2) or LSM6DS3 (V3) IMU, and planned overhead visual fiducials individually and in combination? In particular, can the fused estimate remain useful during wheel slip, short visual occlusion, and accumulated odometry drift?
+3. **Localisation and sensor fusion** — What accuracy and robustness can be achieved using the MA730 wheel encoders, PAW3395 optical-flow sensor, BNO086 (V2) or LSM6DSO (V3) IMU, and overhead visual fiducials individually and in combination? In particular, can the fused estimate remain useful during wheel slip, short visual occlusion, and accumulated odometry drift?
 4. **Closed-loop optical alignment and recovery** — Can optical feedback compensate for the residual mechanical error remaining after mobile positioning? What alignment error, convergence time, capture range, success rate, and recovery behaviour can be achieved?
 5. **Experiment reconstruction and operating range** — Can one or more carriers reconstruct the same optical configuration on separate occasions and reproduce the same measurement? For which beam sizes, propagation distances, wavelengths, and classes of tabletop experiment is the achieved positioning performance sufficient?
 6. **Compatibility, cost, and scalability** — Can the platform carry standard optical posts and common holders without permanent modification? What payload, centre-of-mass height, battery runtime, and cost per carrier are practical, and how does operation change when multiple carriers share the same workspace?
@@ -97,9 +128,9 @@ The V2 redesign deliberately separates functions across small PCBs. This makes t
 
 ## Design evolution
 
-### Platform V3 — lower-cost IMU, in development
+### Platform V3 — motion sensing and control
 
-V3 replaces the V2 BNO086 with the **STMicroelectronics LSM6DS3**, identified in the latest schematic discussion. This is a six-axis accelerometer/gyroscope; V3 needs a matching driver and host-side orientation estimation instead of the BNO086 rotation-vector interface. The supplied [V3 hardware](hardware/platform-v3/README.md) includes the two-layer MDI-R3.0 motor/IMU board and OFS-R2.2 optical board. See [V3 development notes](docs/platform-v3.md).
+The V3 carrier uses the **STMicroelectronics LSM6DSO** (order code **LSM6DSOTR**) in place of the V2 BNO086. Its accelerometer and gyroscope supply raw data for orientation estimation. The [V3 hardware snapshot](hardware/platform-v3/README.md) includes the two-layer MDI-R3.0 motor/IMU board and OFS-R2.2 optical board. The [V3 notes](docs/platform-v3.md) explain why the original KiCad symbol still reads `LSM6DS3`.
 
 ### Platform V1 — integrated architecture
 
@@ -113,7 +144,7 @@ V1 placed most functions on one approximately **50 × 50 mm, 8-layer PCB**. The 
 
 ### Why V2 changed direction
 
-The current architecture intentionally moves away from putting every possible function on one carrier PCB. The main reasons were:
+The V2 architecture moved away from putting every possible function on one carrier PCB. The main reasons were:
 
 - **Modularity:** sensor and motor electronics can be revised without remanufacturing the controller.
 - **Debuggability:** faults can be isolated board-by-board.
@@ -148,10 +179,10 @@ Autonomous-Photonics-Carrier/
 │   ├── platform-v3/                 # MDI-R3.0 and OFS-R2.2 development files
 │   └── legacy-reference/            # Pre-project robot electronics; not a platform version
 ├── firmware/
-│   ├── platform-v2/agent-v2.4/       # Latest local V2 firmware and client
-│   ├── platform-v3/                  # LSM6DS3 firmware pending
+│   ├── platform-v2/agent-v2.4/       # Published V2 firmware and client
+│   ├── platform-v3/                  # V3 firmware publication status
 │   └── preliminary/                  # Original scaffold retained
-├── software/                        # Planned host-side autonomy / experiment software
+├── software/                        # V3 station interface and MCP tool guide
 ├── docs/                            # Architecture, methods, validation, manufacturing notes
 ├── data/                            # Experimental-data conventions; no results claimed yet
 ├── media/                           # Image/video placeholders
@@ -180,7 +211,7 @@ The CSV BOMs in the board folders were auto-extracted from the KiCad PCB files t
 
 ## Published V2 firmware
 
-The latest local [Agent v2.4 package](firmware/platform-v2/agent-v2.4/README.md) is included for **ESP32 + BNO086 + PAW3395**. It includes web controls, independent motor factors, level/origin calibration, relative positioning, telemetry and an Open WebUI client. ESP32 compilation and host checks are documented with the package; the author’s working-V2 report does not validate every automated action. [V3 LSM6DS3 firmware remains pending](firmware/platform-v3/README.md).
+The published [Agent v2.4 package](firmware/platform-v2/agent-v2.4/README.md) is included for **ESP32 + BNO086 + PAW3395**. It includes web controls, independent motor factors, level/origin calibration, relative positioning, telemetry and an Open WebUI client. ESP32 compilation and host checks are documented with the package; the author’s working-V2 report does not validate every automated action. [V3 firmware is unpublished](firmware/platform-v3/README.md).
 
 ## Original preliminary firmware
 
@@ -190,14 +221,14 @@ It is **not the final autonomy firmware** and it is **not presented as experimen
 
 The preliminary firmware and parts of the repository/software scaffolding were prepared with assistance from **OpenAI ChatGPT 5.6** and then reviewed against the project hardware files. See [`AI_ASSISTANCE.md`](AI_ASSISTANCE.md).
 
-## Planned sensing and autonomy stack
+## Sensing and autonomy roadmap
 
 The intended estimation hierarchy is complementary rather than relying on a single sensor:
 
 1. **Wheel angle / odometry:** MA730 magnetic encoders provide direct rotational information at the drivetrain.
 2. **Bottom optical flow:** PAW3395 provides high-rate relative motion against the tabletop and can expose wheel-slip/odometry disagreement.
-3. **IMU:** BNO086 provides the V2 inertial input; V3 adopts LSM6DS3 acceleration and angular-rate data with orientation estimation in firmware.
-4. **Overhead fiducials:** a camera observing AprilTags or similar fiducials is planned as a global absolute pose reference and recovery mechanism.
+3. **IMU:** BNO086 provides the V2 inertial input; V3 adopts LSM6DSO acceleration and angular-rate data with orientation estimation in firmware.
+4. **Overhead fiducials:** the V3 station uses the overhead camera to measure carrier position and heading in table coordinates.
 5. **Optical feedback:** experimental signals can eventually be incorporated into the control loop so the carrier optimises the *optical result*, not only geometric pose.
 
 Prototype IMU/optical-flow positioning firmware has been developed in the project. Global localisation, encoder integration, multi-carrier coordination, and optical-feedback optimisation remain development work; measured positioning performance has not yet been published.

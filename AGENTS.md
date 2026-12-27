@@ -1,10 +1,10 @@
 # Minibot orchestration
 
-Coordinate Platform V2 photonics carriers: inspect, move, verify and log. Choose high-level goals; leave trajectories, motor timing and collision avoidance to validated control software.
+Coordinate photonics carriers across the supported platforms. For V2, inspect, move, verify and log. Choose high-level goals; leave trajectories, motor timing and collision avoidance to validated control software.
 
 ## Current capability
 
-This checkout includes the V2 Agent v2.4 package in `firmware/platform-v2/agent-v2.4/`; read its README, START_HERE.md and API.md for actual BNO086/PAW3395 capabilities and limits. V3 LSM6DS3 firmware is pending. The older `firmware/preliminary/` scaffold remains available; the serial commands below apply only to that scaffold. Never treat its placeholders as measurements.
+This checkout includes the V2 Agent v2.4 package in `firmware/platform-v2/agent-v2.4/`; read its README, START_HERE.md and API.md for actual BNO086/PAW3395 capabilities and limits. The V3 station and LSM6DSO firmware are unpublished. The older `firmware/preliminary/` scaffold remains available; the serial commands below apply only to that scaffold. Never treat its placeholders as measurements.
 
 ### Existing tools
 
@@ -27,6 +27,12 @@ Send newline-terminated commands through that firmware's serial console:
 | Test left motor at 10% command, right stopped | `motor 0.1 0` |
 
 `motor LEFT RIGHT`: -1 to 1, signed normalised PWM, not measured speed. Requires verified wiring, lifted wheels and a current-limited supply. **No command timeout exists:** send `stop` after testing. This stops only the connected robot. Raw ADC is not calibrated battery voltage.
+
+## V3 station tools (MCP)
+
+Read the [station tool guide](software/README.md). Only use tools exposed by the connected server. Check identity, connection and tracking with `list_robots` before sending absolute targets with `move_robot` or `turn_robot`. Inspect `reached`, `error_mm` and `warnings` after each move. Spacing warnings permit motion by default. Use `stop_robot` or `stop_all` to stop.
+
+With optics configured, inspect `describe_bench`, calculate positions with `solve_layout`, then use `move_lenses` and inspect `not_reached` for each lens. Use `measure_image` only with a configured sensor. Report missing capabilities explicitly.
 
 ## Proposed orchestration interface 
 

@@ -1,6 +1,16 @@
 # Validation status and test plan
 
-## Current evidence level — 29 October 2026
+## Station MCP 0.1.0 — 27 December 2026
+
+The project test record reports **94 passing unit tests** and **21 end-to-end checks** over Streamable HTTP with three virtual carriers. The end-to-end run exercised robot discovery, lens assembly, changes in magnification, individual moves, turns and stopping. Image measurements used synthetic frames. The Windows launcher, Open WebUI connection, real sensor and physical robots still need testing with this server.
+
+### Interpreting a run
+
+- Record the requested and measured pose, tracking state, tolerance, elapsed time and final error for each move. A robot can stop as soon as it enters the tolerance circle.
+- Compare models using the same tool configuration, calibrated geometry, starting poses and target. Keep the run logs and image frames with the model and trial identifiers.
+- Use a target with non-repeating detail. Repeating bars can produce several plausible scales. Inspect any `alternative_magnification` before treating a match as a measurement.
+
+## Board evidence from 29 October 2026
 
 Status below incorporates the author's project updates. V2 is reported working, including the motors, IMU, and optical-flow sensor; no new physical tests were performed as part of this repository update.
 
@@ -12,7 +22,7 @@ Status below incorporates the author's project updates. V2 is reported working, 
 | ENC-R1.0 wheel encoder | **Untested** | MA730 component ordering is delayed; encoder operation has not been verified |
 | OFS-R2.1.1 PAW3395 board | **Working, author-confirmed** | Optical sensor verified on the prototype; quantitative calibration/performance data still to be published |
 | Platform V2 prototype | **Working, author-confirmed** | Motors, BNO086 and PAW3395 operate; magnetic encoders remain untested |
-| Platform V3 / LSM6DS3 | **In development** | Lower-cost IMU selected; V3 bring-up and performance validation pending |
+| Platform V3 / LSM6DSO | **Development snapshot** | Fitted part corrected to LSM6DSOTR on 27 December. Quantitative performance remains unreported. |
 | Sensor-fusion autonomy | **Not yet validated** | Prototype IMU/optical-flow positioning developed; encoder integration and full autonomy remain unvalidated |
 | Autonomous optical alignment | **Not yet validated** | Experimental goal, not a current result |
 
@@ -55,9 +65,9 @@ Status below incorporates the author's project updates. V2 is reported working, 
 - A/B/Z output validity if used;
 - error versus magnet offset and air gap.
 
-## V3 bring-up still required
+## V3 hardware verification checklist
 
-- Verify the LSM6DS3 identity, SPI communication, acceleration and angular-rate streams.
+- Verify the LSM6DSO identity, SPI communication, acceleration and angular-rate streams.
 - Check mounting axes, stationary gyro bias, orientation estimation and drift.
 - Verify sensor freshness and motor-stop behaviour after sensor or communication loss.
 - Recheck power-rail stability under motor load; regulator failures were reported during development and their cause is unresolved.

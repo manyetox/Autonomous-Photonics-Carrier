@@ -8,4 +8,6 @@ The preliminary firmware has **not** been presented as validated autonomy softwa
 
 The 29 October 2026 repository update used OpenAI Codex to reconcile project status, organise author-supplied V3 hardware, generate component lists/checksums, and publish the existing V2 firmware package. No new physical validation is implied.
 
+Anthropic Claude assisted with development of the V3 station MCP server. The 27 December 2026 documentation update used OpenAI Codex to summarise the author's experiment notes, simulation results and IMU correction. Physical validation of the MCP interface is pending.
+
 Any future academic publication should follow the disclosure requirements of the relevant venue and institution at the time of submission.

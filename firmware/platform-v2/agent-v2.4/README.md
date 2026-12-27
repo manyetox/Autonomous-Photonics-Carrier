@@ -2,7 +2,7 @@
 
 This is the latest local V2 firmware package from the carrier project, published on 29 October 2026. The sketch and MotionController.h are copied without changes. It targets **ESP32 + BNO086 + PAW3395**, with manual web control, independent left/right motor factors, level/origin calibration, relative positioning, telemetry exports, measured movement actions and the bundled Open WebUI client.
 
-Start with [START_HERE.md](START_HERE.md) and the [HTTP API](API.md). Keep both sketch files in `PhotonicsCarrierAgent/`. V3 LSM6DS3 support is pending; this package is not compatible with the V3 IMU.
+Start with [START_HERE.md](START_HERE.md) and the [HTTP API](API.md). Keep both sketch files in `PhotonicsCarrierAgent/`. This package targets the V2 BNO086 and is incompatible with the V3 LSM6DSO.
 
 ## Evidence
 

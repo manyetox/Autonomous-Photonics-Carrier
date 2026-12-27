@@ -8,7 +8,7 @@ The design deliberately separates **coarse mobile positioning** from **fine opti
 
 ## Current development status
 
-As of 29 October 2026, V2 works with motors, BNO086 and PAW3395; MA730 encoders remain untested because ordering is delayed. V3 replaces BNO086 with the lower-cost STMicroelectronics LSM6DS3 and is in development. The board partitioning below describes the published V2 files; see [V3 development notes](platform-v3.md) for the change.
+As of 29 October 2026, V2 works with motors, BNO086 and PAW3395; MA730 encoders remain untested because ordering is delayed. V3 uses the STMicroelectronics LSM6DSO (LSM6DSOTR), confirmed on 27 December. The [station interface](../software/README.md) connects model tools to camera tracking and Bluetooth LE motion control. The board partitioning below describes the published V2 files; see [V3 development notes](platform-v3.md) for the change.
 
 ## Platform V2 sensing model
 

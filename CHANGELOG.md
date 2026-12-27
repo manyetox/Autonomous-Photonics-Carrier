@@ -2,6 +2,13 @@
 
 This file records architectural changes rather than every KiCad edit.
 
+## Platform V3 — 27 December 2026
+
+- Documented the [station MCP server 0.1.0](software/README.md) for carrier motion, lens placement, thin-lens layout calculations and image measurements. The station and V3 firmware remain unpublished.
+- Added the [experiment history](README.md#earlier-experiments) and [simulation test record](docs/validation.md). The planned model comparison uses Open WebUI and one shared set of tools.
+- Clarified how spacing warnings, final approach paths, small moves and stop requests work. Image matching checks both upright and 180° rotated frames.
+- Corrected the fitted V3 IMU to **LSM6DSOTR** (LSM6DSO). The original KiCad files, schematic-derived component list and October entry retain the `LSM6DS3` symbol name.
+
 ## Platform V3 — development started (29 October 2026)
 
 - Selected **STMicroelectronics LSM6DS3** as the lower-cost replacement for the V2 BNO086, confirmed from the 27 October schematic discussion.
