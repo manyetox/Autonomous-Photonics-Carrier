@@ -2,6 +2,13 @@
 
 This file records architectural changes rather than every KiCad edit.
 
+## Platform V3 — 30 December 2026
+
+- Replaced the misclassified October designs with the [November V3 hardware](hardware/platform-v3/README.md). One six-layer PCB integrates the controller, IMU, regulator and motor driver.
+- Added the matching optical and wheel encoder projects, their fabrication exports and [KiCad findings](docs/validation.md#v3-pcb-checks).
+- Corrected the [connector and GPIO tables](docs/platform-v3.md) and documented the installed encoder orientation.
+- Moved the [October studies](hardware/archive/2026-10-29/README.md) outside the active V3 directory.
+
 ## Platform V3 — 27 December 2026
 
 - Published the [station MCP server 0.1.0](software/station-mcp/README.md) for carrier motion, lens placement, thin-lens layout calculations and image measurements. The station and V3 firmware remain unpublished.
@@ -9,10 +16,10 @@ This file records architectural changes rather than every KiCad edit.
 - Clarified how spacing warnings, final approach paths, small moves and stop requests work. Image matching checks both upright and 180° rotated frames.
 - Corrected the fitted V3 IMU to **LSM6DSOTR** (LSM6DSO). The original KiCad files, schematic-derived component list and October entry retain the `LSM6DS3` symbol name.
 
-## Platform V3 — development started (29 October 2026)
+## October design studies — 29 October 2026
 
-- Selected **STMicroelectronics LSM6DS3** as the lower-cost replacement for the V2 BNO086, confirmed from the 27 October schematic discussion.
-- Imported native MDI-R3.0 and OFS-R2.2 KiCad designs and supplied fabrication outputs from the author’s archive; both boards use two copper layers.
+- Imported a standalone motor/IMU layout and an optical sensor layout from the V2 project folders. Their original V3 classification was corrected on 30 December.
+- The motor/IMU study used the LSM6DS3 symbol. The fitted V3 IMU is LSM6DSOTR.
 - Added schematic-derived component lists and import checksums.
 - Published the existing V2 Agent v2.4 firmware/client and retained V3 firmware as pending at the author’s request.
 - Preserve V2 design files as the BNO086 hardware baseline.

@@ -1,156 +1,96 @@
 {
-  "source_archive": "new files.zip",
-  "import_date": "2026-10-29",
+  "platform": "V3",
+  "source": "KiCad projects and fabrication exports from 4 November 2026 (local time)",
   "files": [
     {
-      "archive_path": "V2-motor drivers/motor drivers.kicad_pro",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/source/motor drivers.kicad_pro",
-      "sha256": "ca2df6584d9659bc3e48d84a68b3871f1abe4d188af35852af54063c1952434f"
+      "path": "mainboard/bom/components.csv",
+      "bytes": 3305,
+      "sha256": "98caed0065b4d2b4fef90f1ac70a2837fda34f267b0cca1e4dc15df6cda8f84a"
     },
     {
-      "archive_path": "V2-motor drivers/motor drivers.kicad_sch",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/source/motor drivers.kicad_sch",
-      "sha256": "5e0673fa9fb60c8e9ffc1e8880b0fc5bd9f0a6721261e18fc95fcc6d5508db05"
+      "path": "mainboard/fabrication/V3-mainboard-Gerbers.zip",
+      "bytes": 176079,
+      "sha256": "9b6b8930656b9e8b65033fb5adf09939b01e5aeb4abc629513af4bfb91bdacac"
     },
     {
-      "archive_path": "V2-motor drivers/motor drivers.kicad_pcb",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/source/motor drivers.kicad_pcb",
-      "sha256": "92d49ed912d5aa98c653f9409e820bbd82257916cedd666bc493d3446de0b3de"
+      "path": "mainboard/source/connector.kicad_sch",
+      "bytes": 64526,
+      "sha256": "29b10d44fc657006d726ac4b8c3e3f832cf4f0ea046fd957918a14e0401f5dbd"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-B_Cu.gbr",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-B_Cu.gbr",
-      "sha256": "ea0adfa3b7e0ca0b1d695cdb573b4a6065e354f73f52592b1392b8ab38037a5a"
+      "path": "mainboard/source/Main board.kicad_pcb",
+      "bytes": 927518,
+      "sha256": "5bc1261cc2980b4c7d84747ed36ead64f0ad59cf37dfd42ff66317366731786c"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-B_Mask.gbr",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-B_Mask.gbr",
-      "sha256": "2934c8fb330fa6fb291498d4ceb50373f28e3fc9975d7cb2bda551c13fc857f7"
+      "path": "mainboard/source/Main board.kicad_pro",
+      "bytes": 17565,
+      "sha256": "dee04fe0449a04a89f825cfe03e75c9ae79a90e91e3fe9a601398160fa60d417"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-B_Paste.gbr",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-B_Paste.gbr",
-      "sha256": "d315e79de54093e9a66adb2564c7d021e72232dc5355d81cfb1d0c5f5d6a91b1"
+      "path": "mainboard/source/Main board.kicad_sch",
+      "bytes": 100814,
+      "sha256": "c50e9883f653ee0937d915acd8103fb67937dde9dea44366d3421854aa62fcce"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-B_Silkscreen.gbr",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-B_Silkscreen.gbr",
-      "sha256": "0ed7386928662e6f4ad4de05fb14c70d422356066714a85937f8057989acfb6b"
+      "path": "mainboard/source/pwr.kicad_sch",
+      "bytes": 87917,
+      "sha256": "26c6a05bab46a1b2e09d41fce58a8a0e251fff38e3b11ff881bf82eff6845ef1"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-Edge_Cuts.gbr",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-Edge_Cuts.gbr",
-      "sha256": "40fe916429ab015b366025e58efe1eb12c1ed182cead2d3ca3d453a3ccef8734"
+      "path": "mainboard/source/sensors.kicad_sch",
+      "bytes": 38907,
+      "sha256": "3399fdf8413d4f4e8b5de800a66addc8cd9f7062dc8482585e2163d53c941881"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-F_Cu.gbr",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-F_Cu.gbr",
-      "sha256": "078c8ee4a963719027875042e49aad9f2ef5f8b59f588e9faa257dd922fc8dd2"
+      "path": "wheel-encoder/bom/components.csv",
+      "bytes": 522,
+      "sha256": "56d3abeb157d9ae709c1d0301368d8043ae7ec101fb0595352b2a9ceb0299417"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-F_Mask.gbr",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-F_Mask.gbr",
-      "sha256": "b734db117f03163350713fca6c42818c52687ffa42214b295fb433fc3fe8dbbb"
+      "path": "wheel-encoder/fabrication/V3-wheel-encoder-Gerbers.zip",
+      "bytes": 19488,
+      "sha256": "a30945d711b74837b850f71c780ad206d0221323c6eea41867a06944b114ca52"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-F_Paste.gbr",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-F_Paste.gbr",
-      "sha256": "fbc8cfbe81563416723d34679b587a7c6e6ca5d8c59592e6dc335f4b09b8be83"
+      "path": "wheel-encoder/source/Magnetic wheel encoder.kicad_pcb",
+      "bytes": 82174,
+      "sha256": "f9a25e551cbd52f97349d9f3e528e73b7ecb670e32c45bbbc513d2d2d63c4687"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-F_Silkscreen.gbr",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-F_Silkscreen.gbr",
-      "sha256": "2f1ef20709a0f9be8d430ce8ce307cd606c75ce811d284848acccb76b993a9d1"
+      "path": "wheel-encoder/source/Magnetic wheel encoder.kicad_pro",
+      "bytes": 17165,
+      "sha256": "e7b426cfe42cde2160dc71ab4f60a95b77bd7d910d812c150ec5f8f94b99a968"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-job.gbrjob",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-job.gbrjob",
-      "sha256": "4180cd6a5953b02a0386edd2665c294fa8043fd8cfc2d21bb9ce5c494f752f48"
+      "path": "wheel-encoder/source/Magnetic wheel encoder.kicad_sch",
+      "bytes": 51286,
+      "sha256": "1c584b6d59cc1a701f386744978635fc21e402320ac3d2557c5cec732c4ed777"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-NPTH.drl",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-NPTH.drl",
-      "sha256": "1acd3ceb6e83f29bf1080c6c55fe4d53c13a02c621ce2f05def6c83acca7d5b7"
+      "path": "optical-flow/bom/components.csv",
+      "bytes": 1079,
+      "sha256": "1926b936cb75a305095269cca241873f8968f31b116125fcc6fbe621669094ed"
     },
     {
-      "archive_path": "V2-motor drivers/V3.0 Gerber/motor drivers-PTH.drl",
-      "repository_path": "hardware/platform-v3/motor-driver-imu/MDI-R3.0/fabrication/supplied/motor drivers-PTH.drl",
-      "sha256": "aa52ce695f22ff3ff18b3a1184fdc7b519d4ef1574a785e700b7e9e83e38245e"
+      "path": "optical-flow/fabrication/V3-optical-flow-Gerbers.zip",
+      "bytes": 34425,
+      "sha256": "ff16732811f15d166aa9a0f74644df6c9802cb065c048efc3fac4f23c3fb7c6a"
     },
     {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/optical tracking sensor paw 3395.kicad_pro",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/source/optical tracking sensor paw 3395.kicad_pro",
-      "sha256": "f984faeb0092f1574b9dac697c561e9d42f964c53b272896f9be55fcf84e3ba8"
+      "path": "optical-flow/source/optical tracking sensor paw 3395.kicad_pcb",
+      "bytes": 148640,
+      "sha256": "a78270e8436d14ce2693ff4e5b905178a21071b663eeb2777aa10252117b7ed5"
     },
     {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/optical tracking sensor paw 3395.kicad_sch",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/source/optical tracking sensor paw 3395.kicad_sch",
-      "sha256": "ee35bdce9a2ca95c22d91f4a63ac728c3012e05181c0477ed8e4fb15bc69a889"
+      "path": "optical-flow/source/optical tracking sensor paw 3395.kicad_pro",
+      "bytes": 16874,
+      "sha256": "ef008e3562e6d062f2b407c8567fa13dcc78334c88e917234d468ee8a738fd77"
     },
     {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/optical tracking sensor paw 3395.kicad_pcb",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/source/optical tracking sensor paw 3395.kicad_pcb",
-      "sha256": "1bd15b8cdea715ff6e697309051e1c0c564221903a4802b9d15f0239fb6b49c0"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-B_Cu.gbr",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-B_Cu.gbr",
-      "sha256": "739aa1e06218efe6138a621453bb8f2a89bf88eb91b70d6681b8e5c703a19756"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-B_Mask.gbr",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-B_Mask.gbr",
-      "sha256": "a074eaa52dabb02b165b23257d3045831d98fd5952e6457fab6d07039d267740"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-B_Paste.gbr",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-B_Paste.gbr",
-      "sha256": "0dcad578718b98f95451004069dbf7736d4f95577705abcaff768f82eea83197"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-B_Silkscreen.gbr",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-B_Silkscreen.gbr",
-      "sha256": "37eafed3dc5c371fbd4440e7a5184b4d154080fbe8a3605615b003adb3480c6b"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-Edge_Cuts.gbr",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-Edge_Cuts.gbr",
-      "sha256": "8152873cd1161ce21df08227e6445d28c8e9806640b79c21123cf0df1bfc6ca4"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-F_Cu.gbr",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-F_Cu.gbr",
-      "sha256": "68ae9cbb5ed5d9961cf82c37a004f618aa6a0380136e9bd5bf25ab6e57c72d07"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-F_Mask.gbr",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-F_Mask.gbr",
-      "sha256": "58f5ea27edf781a927df00787bacf908d7c02d7312b08a3a66cebc43d22747e6"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-F_Paste.gbr",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-F_Paste.gbr",
-      "sha256": "84d1a01e85c8b00afb29f5d76054dbb1b86bcc723d7072379b35581697a0abb8"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-F_Silkscreen.gbr",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-F_Silkscreen.gbr",
-      "sha256": "161f74993085e27a19fcd52847e295989755bd65e5385286043ce8666e5883a7"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-job.gbrjob",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-job.gbrjob",
-      "sha256": "1207a2d45bede9e8ba02c44a8db102da8e183e752a8d83ae10a8fa856f9fd05e"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-NPTH.drl",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-NPTH.drl",
-      "sha256": "f02ca63e44b59aa4c4c9b00f0f4bbd50c93a44f98f57552f45ec3d243594ef5c"
-    },
-    {
-      "archive_path": "V2-optic sensor/optical tracking sensor paw 3395/paw3395-gerber-v2.2/optical tracking sensor paw 3395-PTH.drl",
-      "repository_path": "hardware/platform-v3/optical-flow/OFS-R2.2/fabrication/supplied/optical tracking sensor paw 3395-PTH.drl",
-      "sha256": "412d9f86b15104489959cb963173aaf1b44d292e15b348b92a37e349552944c5"
+      "path": "optical-flow/source/optical tracking sensor paw 3395.kicad_sch",
+      "bytes": 99891,
+      "sha256": "a0164387d2ba13ef72136246c7c4fe74d4f2a91280d4e9a38c86979efa83d25e"
     }
   ]
 }

@@ -6,9 +6,26 @@ The carrier is a mobile embedded platform intended to support reconfigurable fre
 
 The design deliberately separates **coarse mobile positioning** from **fine optical alignment**. The mobile base should move an element close enough and repeatably enough that an independent fine stage or optical-feedback loop can complete alignment when the experiment requires it.
 
-## Current development status
+## Platform V3 architecture
 
-As of 29 October 2026, V2 works with motors, BNO086 and PAW3395; MA730 encoders remain untested because ordering is delayed. V3 uses the STMicroelectronics LSM6DSO (LSM6DSOTR), confirmed on 27 December. The [station interface](../software/README.md) connects model tools to camera tracking and Bluetooth LE motion control. The board partitioning below describes the published V2 files; see [V3 development notes](platform-v3.md) for the change.
+The [mainboard](../hardware/platform-v3/mainboard/README.md) integrates the ESP32, the NCP186 3.3 V regulator, the TC78H651FNG dual H-bridge and the LSM6DSO. The IMU and motor driver connect to the controller through PCB traces. J4 and J5 carry the motor outputs.
+
+```mermaid
+flowchart TD
+    Camera["Overhead fiducial camera"] --> Station["V3 station"]
+    subgraph Board["One six-layer V3 mainboard"]
+        Reg["NCP186"] -->|3.3 V| MCU["ESP32"]
+        Reg --> IMU["LSM6DSO"]
+        IMU -->|SPI and INT1| MCU
+        MCU -->|Motor inputs| Driver["TC78H651FNG"]
+    end
+    Station -->|Bluetooth LE| MCU
+    Driver -->|J4 and J5| Motors["Two DC motors"]
+    Flow["PAW3395 optical board"] -->|J2| MCU
+    Wheels["Two MA730 encoder boards"] -->|J3 and J6| MCU
+```
+
+The [wiring guide](platform-v3.md) lists pad numbers and ESP32 GPIOs. The [station interface](../software/README.md) exposes motion goals and measured poses to the agent.
 
 ## Platform V2 sensing model
 
@@ -28,7 +45,7 @@ The present mechanical concept uses a compact four-wheel carrier with left/right
 
 > **Image placeholder — chassis:** I will add the final carrier chassis and optical-post mounting arrangement here once the mechanical assembly is complete.
 
-## Electrical partitioning
+## Platform V2 electrical partitioning
 
 ### MB-R2.1 mainboard
 
@@ -58,11 +75,11 @@ The present mechanical concept uses a compact four-wheel carrier with left/right
 - SPI interface.
 - Optional A/B/Z, PWM, and magnetic-field status outputs broken out separately.
 
-## Communications
+## Platform V2 communications
 
 The ESP32 provides the embedded control point. Host communication is expected to use a convenient research interface such as USB-serial during bring-up and Wi-Fi/Bluetooth or a higher-level network protocol later. The repository does not yet define the final multi-carrier networking protocol.
 
-## Power strategy
+## Platform V2 power strategy
 
 V2 is built around a low-voltage battery-powered carrier. The mainboard provides 3.3 V logic regulation, while the PAW3395 board derives its required 1.8 V rail locally. Battery charging is expected to be external rather than implemented as an onboard charger in the current electronics.
 

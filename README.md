@@ -4,15 +4,21 @@
 
 Each carrier moves an optical component across a tabletop. The research question is whether a group of carriers can rebuild an optical setup and use camera feedback to bring it into alignment. This is my third-year BEng project in Electronic and Electrical Engineering at UCL.
 
-> **27 December 2026** · The [V3 agent tools](#v3-agent-tools-mcp) now support robot motion, lens placement and image measurement in simulation. The [V3 hardware notes](docs/platform-v3.md) identify the fitted IMU as the **LSM6DSOTR**. Positioning accuracy and optical repeatability still need to be quantified.
+## Platform V3 hardware
+
+The **25 × 27 mm, six-layer mainboard** combines the ESP32, LSM6DSO IMU, TC78H651FNG dual H-bridge and NCP186 regulator. Both motors plug directly into this PCB. A PAW3395 board measures motion against the tabletop, and each wheel has its own MA730 encoder board.
+
+[Mainboard](hardware/platform-v3/mainboard/README.md) · [Optical flow](hardware/platform-v3/optical-flow/README.md) · [Wheel encoder](hardware/platform-v3/wheel-encoder/README.md) · [Wiring](docs/platform-v3.md) · [Fabrication checks](docs/validation.md#v3-pcb-checks)
 
 <p align="center">
-  <img src="media/V2-real-media.jpeg" width="42%" alt="Partially assembled Platform V2 carrier — front view">
+  <img src="hardware/platform-v3/mainboard/V3-top.png" width="39%" alt="V3 mainboard top with ESP32 footprint and programming header">
   &nbsp;&nbsp;
-  <img src="media/V2-real-back-media.jpeg" width="42%" alt="Partially assembled Platform V2 carrier — rear view">
+  <img src="hardware/platform-v3/mainboard/V3-bottom.png" width="39%" alt="Reverse of the same board with H-bridge, IMU, motor outputs and sensor connectors">
 </p>
 
-<p align="center"><em>Front and rear views of Platform V2 during assembly. Its motors, BNO086 IMU and PAW3395 optical-flow sensor were tested on the prototype.</em></p>
+<p align="center"><em>Both sides of the same V3 mainboard, rendered from KiCad. The ESP32 footprint is visible on the left because the module’s 3D model was unavailable. The reverse view shows the H-bridge at upper left and the IMU near the centre.</em></p>
+
+Positioning accuracy and optical repeatability still need to be quantified.
 
 ## V3 agent tools (MCP)
 
@@ -55,7 +61,7 @@ These runs used different interfaces. They provide development history and canno
 |---|---|---|
 | **Platform V1** | First integrated/monolithic autonomous-photonics carrier electronics | Historical, validated, superseded by V2 |
 | **Platform V2** | Modular carrier with BNO086 IMU | Working prototype. [Agent v2.4](firmware/platform-v2/agent-v2.4/README.md) published. |
-| **Platform V3** | LSM6DSO IMU and Bluetooth LE station | [Hardware snapshot](docs/platform-v3.md) available. MCP tested in simulation. |
+| **Platform V3** | Integrated mainboard with cabled optical sensor and wheel encoders | [KiCad projects](hardware/platform-v3/README.md) available. Overhead tracking operational. MCP tested in simulation. |
 
 The numbers on individual V2 PCBs are **board-local revisions**, not new carrier generations. For example, **OFS-R2.1.1** means *Optical-Flow Sensor board revision 2.1.1*; it is still part of **Platform V2**. The same applies to **MB-R2.1**, **MDI-R2.0**, and **ENC-R1.0**.
 
@@ -86,7 +92,15 @@ These questions are intended to map directly onto measurable experiments. Result
 
 > **Design-evolution note:** the earliest research framing included an on-carrier screw-and-flexure fine-positioning stage and UWB ranging. Those ideas belong to the earlier design direction and are **not core Platform V2 subsystems**. Platform V2 instead focuses on a modular mobile carrier using wheel encoding, bottom optical flow, inertial sensing, overhead visual localisation, and later optical feedback. Fine optomechanical correction can be evaluated as a separate layer if required.
 
-## Working Platform V2 architecture
+## Platform V2 architecture
+
+<p align="center">
+  <img src="media/V2-real-media.jpeg" width="42%" alt="Partially assembled Platform V2 carrier — front view">
+  &nbsp;&nbsp;
+  <img src="media/V2-real-back-media.jpeg" width="42%" alt="Partially assembled Platform V2 carrier — rear view">
+</p>
+
+<p align="center"><em>Front and rear views of Platform V2 during assembly. Its motors, BNO086 IMU and PAW3395 optical-flow sensor were tested on the prototype.</em></p>
 
 ```mermaid
 flowchart LR
@@ -132,9 +146,9 @@ The V2 redesign deliberately separates functions across small PCBs. This makes t
 
 ## Design evolution
 
-### Platform V3 — motion sensing and control
+### Platform V3 — integrated control and motor drive
 
-The V3 carrier uses the **STMicroelectronics LSM6DSO** (order code **LSM6DSOTR**) in place of the V2 BNO086. Its accelerometer and gyroscope supply raw data for orientation estimation. The [V3 hardware snapshot](hardware/platform-v3/README.md) includes the two-layer MDI-R3.0 motor/IMU board and OFS-R2.2 optical board. The [V3 notes](docs/platform-v3.md) explain why the original KiCad symbol still reads `LSM6DS3`.
+V3 brings the functions of the V2 mainboard and motor/IMU board onto one PCB. It eliminates the inter-board motor/IMU cable and replaces the BNO086 with an **LSM6DSO** (fitted part **LSM6DSOTR**). The [V3 pinout](docs/platform-v3.md#mainboard-connectors) shows how the optical sensor, encoders and motors connect.
 
 ### Platform V1 — integrated architecture
 
@@ -180,7 +194,11 @@ Autonomous-Photonics-Carrier/
 │   │   ├── motor-driver-imu/MDI-R2.0/
 │   │   ├── optical-flow/OFS-R2.1.1/
 │   │   └── wheel-encoder/ENC-R1.0/
-│   ├── platform-v3/                 # MDI-R3.0 and OFS-R2.2 development files
+│   ├── platform-v3/
+│   │   ├── mainboard/               # ESP32, IMU, dual H-bridge and regulator
+│   │   ├── optical-flow/            # PAW3395
+│   │   └── wheel-encoder/           # MA730, one per wheel
+│   ├── archive/2026-10-29/          # Superseded PCB studies
 │   └── legacy-reference/            # Pre-project robot electronics; not a platform version
 ├── firmware/
 │   ├── platform-v2/agent-v2.4/       # Published V2 firmware and client
@@ -205,14 +223,14 @@ Start here:
 
 - [Platform V1 hardware](hardware/platform-v1/README.md)
 - [Platform V2 hardware](hardware/platform-v2/README.md)
-- [Platform V3 development hardware](hardware/platform-v3/README.md)
+- [Platform V3 hardware and fabrication files](hardware/platform-v3/README.md)
 - [V2 mainboard — MB-R2.1](hardware/platform-v2/mainboard/MB-R2.1/README.md)
 - [Motor/IMU — MDI-R2.0](hardware/platform-v2/motor-driver-imu/MDI-R2.0/README.md)
 - [Optical flow — OFS-R2.1.1](hardware/platform-v2/optical-flow/OFS-R2.1.1/README.md)
 - [Wheel encoder — ENC-R1.0](hardware/platform-v2/wheel-encoder/ENC-R1.0/README.md)
 - [Manufacturing guide](docs/manufacturing.md)
 
-The CSV BOMs in the board folders were auto-extracted from the KiCad PCB files to make review easier. **They are not a substitute for checking the schematic and part datasheets before ordering.**
+The V3 component lists pair KiCad schematic references with PCB footprints and include assembly notes. **They are not a substitute for checking the schematic and part datasheets before ordering.**
 
 ## Published V2 firmware
 

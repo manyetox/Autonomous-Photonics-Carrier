@@ -1,0 +1,6 @@
+Reference,Schematic symbol,Source value,PCB footprint,Assembly note
+C1,Device:C_Small,1u,Capacitor_SMD:C_0402_1005Metric,
+C2,Device:C_Small,100n,Capacitor_SMD:C_0402_1005Metric,
+J2,Connector:Conn_01x02_Socket,Conn_01x02_Socket,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,MGL and MGH pads on an 0805 footprint.
+J3,Connector:Conn_01x06_Socket,Conn_01x06_Socket,Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal,
+U1,Sensor_Magnetic:MA730,MA730,Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.75x1.75mm,

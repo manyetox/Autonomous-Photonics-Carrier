@@ -3,14 +3,26 @@
 ## Before ordering anything
 
 1. Read `VERSIONING.md`.
-2. Use only the `current/` fabrication package for the board you intend to build.
+2. Match the platform, PCB and fabrication export. Use the V3 packages below for the integrated carrier.
 3. Open the corresponding KiCad source and compare the generated Gerbers against the source revision.
 4. Check footprints, connector orientation, board stack-up, copper layers, drill files, and outline in the fabricator viewer.
 5. Re-check the BOM against current component datasheets and stock. The included CSV BOMs are extraction aids, not purchasing authority.
 
 ## Published fabrication targets
 
-These packages are V1/V2 files. V3 source and supplied fabrication outputs are available under `hardware/platform-v3/`. A V2 BNO086 motor/IMU package must not be fabricated as an LSM6DSO V3 design. See [V3 notes](platform-v3.md).
+### Platform V3
+
+The controller, regulator, IMU and H-bridge share a single mainboard. The two peripheral designs connect to it by cable. The [V3 hardware index](../hardware/platform-v3/README.md) links the KiCad sources, component lists and original exports.
+
+| PCB | Quantity | Copper layers | Gerbers and drills |
+|---|---:|---:|---|
+| Integrated mainboard | 1 | 6 | [Mainboard ZIP](../hardware/platform-v3/mainboard/fabrication/V3-mainboard-Gerbers.zip) |
+| PAW3395 optical flow | 1 | 2 | [Optical ZIP](../hardware/platform-v3/optical-flow/fabrication/V3-optical-flow-Gerbers.zip) |
+| MA730 wheel encoder | 2 | 2 | [Encoder ZIP](../hardware/platform-v3/wheel-encoder/fabrication/V3-wheel-encoder-Gerbers.zip) |
+
+**Review the [KiCad findings](validation.md#v3-pcb-checks) before fabrication.** Check the [optical cable](platform-v3.md#optical-cable) against the pad numbers on both boards.
+
+### Earlier platforms
 
 | Board | Current fab revision | Layers | Approx. outline |
 |---|---|---:|---:|
@@ -20,7 +32,7 @@ These packages are V1/V2 files. V3 source and supplied fabrication outputs are a
 | V2 PAW3395 optical flow | OFS-R2.1.1 | 2 | 19.3 × 24.0 mm |
 | V2 MA730 encoder | ENC-R1.0 | 2 | 20 × 16.8 mm |
 
-## Assembly priorities
+## V2 assembly priorities
 
 ### Mainboard
 

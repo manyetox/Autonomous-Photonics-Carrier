@@ -1,8 +1,12 @@
 # Electrical interfaces and pinouts
 
-These tables are extracted from the current uploaded KiCad PCB net names. They document what the boards expose without inventing an unverified system-level harness mapping.
+## Platform V3
 
-For the changed **V3 MDI-R3.0 12-pin connector**, see the [V3 pinout](platform-v3.md). The MDI-R2.0 table below remains specific to V2.
+See the [integrated mainboard connector map](platform-v3.md#mainboard-connectors), [optical cable pinout](platform-v3.md#optical-cable) and [ESP32 GPIO assignments](platform-v3.md#esp32-gpio-assignments). V3 drives the motors directly from the mainboard. Mainboard J2 connects to the PAW3395.
+
+## Platform V2
+
+The tables below describe only the earlier V2 boards. The two expansion headers belong to MB-R2.1.
 
 ## MB-R2.1 mainboard
 
@@ -115,6 +119,6 @@ The board locally generates **1.8 V** for the PAW3395 core using AP2127K-1.8.
 | 6 | MGH |
 | 7 | PWM |
 
-## Important firmware note
+## V2 preliminary firmware note
 
-The repository deliberately does not convert the daughterboard connector names above into guessed ESP32 GPIO assignments. The current firmware scaffold requires the final physical interconnect to be confirmed before those mappings are enabled. This is preferable to publishing a firmware pin map that merely looks plausible.
+The repository deliberately does not convert the daughterboard connector names above into guessed ESP32 GPIO assignments. The V2 preliminary firmware scaffold requires the final physical interconnect to be confirmed before those mappings are enabled. This is preferable to publishing a firmware pin map that merely looks plausible.

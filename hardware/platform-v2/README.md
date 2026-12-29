@@ -1,6 +1,6 @@
 # Platform V2 — working modular prototype
 
-Platform V2 is the working modular carrier baseline; Platform V3 is now in development. It is a **system generation**, not a PCB revision number.
+Platform V2 uses a separate motor driver and BNO086 IMU board. [Platform V3](../platform-v3/README.md) integrates motor drive and inertial sensing on the controller PCB.
 
 Current boards:
 
@@ -13,4 +13,4 @@ As of 29 October 2026, the author confirms V2 works, including the motors, BNO08
 
 Earlier documentation incorrectly labelled the encoder as validated and optical flow as unvalidated. These status records are corrected; measured positioning accuracy is still to be established.
 
-These files describe V2 hardware. The lower-cost LSM6DSO belongs to [V3 development](../../docs/platform-v3.md), not to the unchanged MDI-R2.0 board.
+These files describe V2 hardware. The lower-cost LSM6DSO belongs to [Platform V3](../../docs/platform-v3.md), not to the unchanged MDI-R2.0 board.

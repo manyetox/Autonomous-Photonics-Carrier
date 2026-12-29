@@ -1,43 +1,62 @@
-# Platform V3 — development notes
+# Platform V3 electronics and wiring
 
-Updated 27 December 2026.
+[Hardware files](../hardware/platform-v3/README.md) · [KiCad checks](validation.md#v3-pcb-checks) · [Station tools](../software/station-mcp/README.md)
 
-## Baseline and change
+## Integrated mainboard
 
-The V2 prototype used a BNO086 IMU and a PAW3395 optical-flow sensor. Its October hardware record lists MA730 encoder testing as pending.
+V3 combines the ESP32, NCP186 regulator, TC78H651FNG dual H-bridge and LSM6DSO IMU on **one six-layer PCB**. The PAW3395 optical sensor and the MA730 wheel encoders connect to it over a shared SPI bus. The motor outputs connect directly to the mainboard.
 
-V3 replaces the BNO086 with the lower-cost **STMicroelectronics LSM6DSO**. The fitted part is **LSM6DSOTR**. The original KiCad schematic and PCB retain the `LSM6DS3` symbol, which also appears in the schematic-derived component list. Use the fitted part number when selecting the driver.
+The [mainboard project](../hardware/platform-v3/mainboard/README.md) has a root schematic and three linked sheets for power and motor drive, sensors and connectors. All four sheets describe the same board.
 
-The [V3 hardware snapshot](../hardware/platform-v3/README.md) contains **MDI-R3.0** and **OFS-R2.2**. The motor/IMU board is now two-layer, and its interface changes from the V2 13-pin connector to a 12-pin J2. No replacement mainboard or encoder source was supplied.
+The KiCad symbol for U1 reads `LSM6DS3`. The fitted component is **LSM6DSOTR**. Use the [LSM6DSO documentation](https://www.st.com/en/mems-and-sensors/lsm6dso.html) for firmware. U4 is labelled ESP32-WROOM-32UE in the design files.
 
-## MDI-R3.0 J2 connector
+## Mainboard connectors
 
-Extracted from the supplied schematic netlist; this is the board connector, not an ESP32 GPIO mapping.
+The tables use KiCad pad numbers in ascending order. Pin 1 refers to the numbered pad on each PCB. Check cable orientation and continuity before applying power.
 
-| Pin | Net |
-|---:|---|
-| 1 | Vin |
-| 2 | GND |
-| 3 | +3.3V |
-| 4 | MOTOR_R_IN2 |
-| 5 | MOTOR_R_IN1 |
-| 6 | MOTOR_L_IN2 |
-| 7 | MOTOR_L_IN1 |
-| 8 | IMU_INT_N |
-| 9 | SPI_MISO |
-| 10 | SPI_MOSI |
-| 11 | SPI_SCLK |
-| 12 | IMU_CS_N |
+| Connector | Function | Signals from pin 1 onwards |
+|---|---|---|
+| J1 | Programming | EN, +3.3 V, U0TX, GND, U0RX, ESP_BOOT |
+| J2 | PAW3395 | CS, SCLK, MISO, MOSI, +3.3 V, GND, MOTION |
+| J3 | Encoder A | CS (GPIO21), SCLK, MISO, MOSI, +3.3 V, GND |
+| J4 | Motor 2 | Motor2_Out_−, Motor2_Out_+ |
+| J5 | Motor 1 | Motor1_Out_−, Motor1_Out_+ |
+| J6 | Encoder B | CS (GPIO22), SCLK, MISO, MOSI, +3.3 V, GND |
+| J7 | Power input | GND, Vin |
+| J8 | Expansion | IO16, IO15, IO14, IO12, IO5, IO25, IO35, IO2, IO_analog_ADC, +3.3 V, GND |
 
-U1 (LSM6DSOTR, drawn with the `LSM6DS3` symbol) has the following connections. VDDIO (5) and VDD (8) connect to 3.3 V; pins 2, 3, 6 and 7 connect to GND. Pin 1 is MISO, 14 MOSI, 13 SCLK, 12 CS and 4 INT1. INT2 (9) and NC pins 10/11 have no connections. This records the supplied design, not a full electrical-design approval.
+J4, J5 and J7 use JST SH footprints despite the generic screw-terminal symbols in the schematic.
 
-## Firmware
+## Optical cable
 
-The LSM6DSO contains a three-axis accelerometer and three-axis gyroscope, with SPI/I2C. Replacing BNO086 requires a new driver and firmware orientation estimator instead of its rotation-vector interface. Gyro bias, timing, mounting axes and heading drift require validation.
+**The two J2 connectors have different pin orders.** The mainboard uses a seven-pin JST SH footprint. The optical board uses a seven-pin header footprint. Match signals as follows.
 
-The [ST LSM6DSO product page](https://www.st.com/en/mems-and-sensors/lsm6dso.html) links to the datasheet. The expected `WHO_AM_I` value at `0x0F` is `0x6C`.
+| Signal | Mainboard J2 | Optical board J2 |
+|---|---:|---:|
+| CS | 1 | 6 |
+| SCLK | 2 | 3 |
+| MISO | 3 | 5 |
+| MOSI | 4 | 4 |
+| +3.3 V | 5 | 1 |
+| GND | 6 | 7 |
+| MOTION | 7 | 2 |
 
-The [V3 firmware and station](../firmware/platform-v3/README.md) remain unpublished. The [V2 Agent v2.4 package](../firmware/platform-v2/agent-v2.4/README.md) targets the BNO086.
+## ESP32 GPIO assignments
+
+| Function | GPIO |
+|---|---|
+| Shared SPI clock, MISO, MOSI | 18, 19, 23 |
+| Onboard IMU CS, INT1 | 27, 34 |
+| Optical sensor CS, MOTION | 17, 4 |
+| Encoder CS on J3, J6 | 21, 22 |
+| Left motor IN1, IN2 | 13, 33 |
+| Right motor IN1, IN2 | 32, 26 |
+
+## Encoder orientation
+
+The PCB labels J3 as `ENC_L_CS_N` and J6 as `ENC_R_CS_N`. The December V1.2 firmware records the opposite physical encoder orientation on the tested carrier. Its **left encoder uses J6 (GPIO22)** and its **right encoder uses J3 (GPIO21)**. The motor input pairs retain their PCB assignment. Verify each wheel independently when assembling another carrier.
+
+The encoder board uses J3 for SPI and power. Its two J2 pads expose MGL and MGH.
 
 ## Station and optical bench
 
@@ -47,8 +66,8 @@ The example optical layout uses 50, 100 and 75 mm lenses on a **600 mm** target-
 
 ## Remaining work
 
-- Confirm purchased component variants, BOM and final ESP32 wiring.
-- Resolve and retest the reported regulator failures under motor load; their cause and any separate 3.3 V supply redesign remain unconfirmed.
+- Verify fitted part variants and cable orientation on each build.
+- Measure supply stability during motor starts and reversals.
 - Document V3 IMU tests, calibration, sensor freshness and communication-loss stopping.
 - Publish magnetic encoder calibration and test results.
 - Publish measured positioning and repeatability results.

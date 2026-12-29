@@ -12,6 +12,18 @@ The [unit tests](../software/station-mcp/tests/test_station_mcp.py) run without 
 - Compare models using the same tool configuration, calibrated geometry, starting poses and target. Keep the run logs and image frames with the model and trial identifiers.
 - Use a target with non-repeating detail. Repeating bars can produce several plausible scales. Inspect any `alternative_magnification` before treating a match as a measurement.
 
+## V3 PCB checks
+
+KiCad CLI 10.0.7 checked the 4 November projects on 30 December 2026 using each project's saved rules and schematic parity checking. All three layouts had **zero unconnected items and zero schematic parity issues**.
+
+| Board | Errors | Warnings | Findings |
+|---|---:|---:|---|
+| Mainboard | 0 | 1 | U4 differs from the installed ESP32-WROOM-32UE library footprint. |
+| Optical flow | 19 | 27 | 15 annular width errors, one edge clearance error and three incomplete thermal reliefs. Warnings concern silkscreen, text and the J2 footprint. |
+| Wheel encoder | 2 | 0 | Both J3 mounting pads have 0.0625 mm edge clearance against a 0.20 mm project rule. |
+
+The supplied fabrication exports preserve the original designs. Review the findings against the manufacturer's process before ordering. Schematic parity compares the PCB with the design files. It cannot establish which component was soldered to U1 or measure positioning performance.
+
 ## Board evidence from 29 October 2026
 
 Status below incorporates the author's project updates. V2 is reported working, including the motors, IMU, and optical-flow sensor; no new physical tests were performed as part of this repository update.
@@ -24,7 +36,6 @@ Status below incorporates the author's project updates. V2 is reported working, 
 | ENC-R1.0 wheel encoder | **Untested** | MA730 component ordering is delayed; encoder operation has not been verified |
 | OFS-R2.1.1 PAW3395 board | **Working, author-confirmed** | Optical sensor verified on the prototype; quantitative calibration/performance data still to be published |
 | Platform V2 prototype | **Working, author-confirmed** | Motors, BNO086 and PAW3395 operate; magnetic encoders remain untested |
-| Platform V3 / LSM6DSO | **Development snapshot** | Fitted part corrected to LSM6DSOTR on 27 December. Quantitative performance remains unreported. |
 | Sensor-fusion autonomy | **Not yet validated** | Prototype IMU/optical-flow positioning developed; encoder integration and full autonomy remain unvalidated |
 | Autonomous optical alignment | **Not yet validated** | Experimental goal, not a current result |
 
@@ -73,7 +84,7 @@ Status below incorporates the author's project updates. V2 is reported working, 
 - Check mounting axes, stationary gyro bias, orientation estimation and drift.
 - Verify sensor freshness and motor-stop behaviour after sensor or communication loss.
 - Recheck power-rail stability under motor load; regulator failures were reported during development and their cause is unresolved.
-- Test MA730 encoders after the required parts arrive.
+- Confirm left and right MA730 assignments against the [installed encoder mapping](platform-v3.md#encoder-orientation), then measure angular error through a full revolution.
 
 ## System-level experiments
 

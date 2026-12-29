@@ -1,0 +1,43 @@
+Reference,Schematic symbol,Source value,PCB footprint,Assembly note
+C14,Device:C_Small,22u,Capacitor_SMD:C_0402_1005Metric,
+C15,Device:C_Small,0.1u,Capacitor_SMD:C_0402_1005Metric,
+C16,Device:C_Small,1u,Capacitor_SMD:C_0402_1005Metric,
+C17,Device:C_Small,1u,Capacitor_SMD:C_0402_1005Metric,
+C18,Device:C_Small,10u,Capacitor_SMD:C_0402_1005Metric,
+C19,Device:C_Small,4.7u,Capacitor_SMD:C_0402_1005Metric,
+C2,Device:C_Small,4.7uF,Capacitor_SMD:C_0402_1005Metric,
+C20,Device:C_Small,100n,Capacitor_SMD:C_0402_1005Metric,
+C21,Device:C_Small,0.1u,Capacitor_SMD:C_0402_1005Metric,
+C22,Device:C_Small,0.1u,Capacitor_SMD:C_0402_1005Metric,
+C25,Device:C_Small,10u,Capacitor_SMD:C_0402_1005Metric,
+C26,Device:C_Small,100u,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,
+C27,Device:C_Small,100n,Capacitor_SMD:C_0402_1005Metric,
+C28,Device:C_Small,100n,Capacitor_SMD:C_0402_1005Metric,
+C7,Device:C_Small,0.1uF,Capacitor_SMD:C_0402_1005Metric,
+C9,Device:C_Small,0.1uF,Capacitor_SMD:C_0402_1005Metric,
+FB1,Device:FerriteBead_Small,100 Ω @ 100 MHz,Inductor_SMD:L_1206_3216Metric,
+J1,Connector:TC2030,TC2030,Connector_PinHeader_1.27mm:PinHeader_2x03_P1.27mm_Vertical_SMD,
+J2,Connector:Conn_01x07_Socket,Conn_01x07_Socket,Connector_JST:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal,
+J3,Connector:Conn_01x06_Socket,Conn_01x06_Socket,Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal,
+J4,Connector:Screw_Terminal_01x02,Screw_Terminal_01x02,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,JST SH footprint on PCB. Check physical connector before ordering.
+J5,Connector:Screw_Terminal_01x02,Screw_Terminal_01x02,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,JST SH footprint on PCB. Check physical connector before ordering.
+J6,Connector:Conn_01x06_Socket,Conn_01x06_Socket,Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal,
+J7,Connector:Screw_Terminal_01x02,Screw_Terminal_01x02,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,JST SH footprint on PCB. Check physical connector before ordering.
+J8,Connector:Conn_01x11_Socket,Conn_01x11_Socket,Connector_JST:JST_SH_BM11B-SRSS-TB_1x11-1MP_P1.00mm_Vertical,
+NCP1,Taylan:NCP186,~,"Library-kicad:XDFN-8, 1.6 × 1.2 mm, 0.4 mm pitch",3.3 V rail. Verify ordering suffix.
+R14,Device:R_Small,10k,Resistor_SMD:R_0402_1005Metric,
+R23,Device:R,47,Resistor_SMD:R_0402_1005Metric,
+R24,Device:R,47,Resistor_SMD:R_0402_1005Metric,
+R25,Device:R,300k,Resistor_SMD:R_0402_1005Metric,
+R26,Device:R,56k,Resistor_SMD:R_0402_1005Metric,
+R27,Device:R,1k,Resistor_SMD:R_0402_1005Metric,
+R28,Device:R,10k,Resistor_SMD:R_0402_1005Metric,
+R29,Device:R,10k,Resistor_SMD:R_0402_1005Metric,
+R30,Device:R,10k,Resistor_SMD:R_0402_1005Metric,
+R31,Device:R,10k,Resistor_SMD:R_0402_1005Metric,
+R32,Device:R,10k,Resistor_SMD:R_0402_1005Metric,
+R33,Device:R,10k,Resistor_SMD:R_0402_1005Metric,
+R34,Device:R,10k,Resistor_SMD:R_0402_1005Metric,
+TC78H651FNG1,Taylan:TC78H651FNG,~,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,Dual H-bridge. Value field unset in source.
+U1,Sensor_Motion:LSM6DS3,LSM6DS3,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,Fitted LSM6DSOTR (LSM6DSO). Original symbol retained.
+U4,RF_Module:ESP32-WROOM-32UE,ESP32-WROOM-32UE,RF_Module:ESP32-WROOM-32UE,KiCad module identifier. Verify fitted antenna variant.

@@ -4,8 +4,8 @@ A build or experiment is only reproducible if someone else can determine exactly
 
 For each published result, record:
 
-- Platform V1, V2, or V3 (development);
-- every PCB board ID/revision;
+- Platform V1, V2, or V3;
+- every PCB revision and, for V3, the [project checksums](../hardware/platform-v3/import-manifest.json);
 - exact fabrication package or commit;
 - component substitutions;
 - final mechanical CAD/revision;

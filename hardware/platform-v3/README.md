@@ -1,20 +1,19 @@
-# Platform V3 — development hardware
+# Platform V3 hardware
 
-Imported from the author's `new files.zip` on 29 October 2026. V3 development replaces the V2 BNO086 with the lower-cost STMicroelectronics LSM6DSO. The fitted part is **LSM6DSOTR**, although the original KiCad files and component list retain the `LSM6DS3` symbol.
+The **25 × 27 mm six-layer mainboard** carries the ESP32, LSM6DSO, dual motor driver and 3.3 V regulator. The H-bridge drives both motors from this board. The optical sensor sits under the carrier and each magnetic encoder sits beside its wheel.
 
-| Board | Supplied revision | State |
-|---|---|---|
-| [Motor driver + IMU](motor-driver-imu/MDI-R3.0/README.md) | MDI-R3.0; PCB marked V3.0 | LSM6DSO, two-layer design; unvalidated |
-| [Optical flow](optical-flow/OFS-R2.2/README.md) | OFS-R2.2; PCB marked V2.2 | PAW3395 revision supplied with V3 work; unvalidated revision |
+| KiCad design | Boards per carrier | Copper layers | Outline (mm) | Function |
+|---|---:|---:|---:|---|
+| [Mainboard](mainboard/README.md) | 1 | 6 | 25 × 27 | Control, motion sensing, motor drive and power regulation |
+| [Optical flow](optical-flow/README.md) | 1 | 2 | 19.325 × 23.975 | PAW3395 and 1.8 V regulator |
+| [Wheel encoder](wheel-encoder/README.md) | 2 | 2 | 17.875 × 16.825 | MA730 magnetic angle measurement |
 
-The optical board's V2.2 marking is a board revision, not a carrier generation. PAW3395 operation was verified on the V2 prototype; this does not independently validate the revised OFS-R2.2 board.
+Dimensions follow the centre lines of the KiCad board outlines. Each folder includes the native project, a component list and the original Gerber and drill ZIP. The [manifest](import-manifest.json) records file sizes and SHA-256 checksums.
 
-No revised mainboard, encoder board, or mechanical CAD was supplied. The existing [V2 hardware](../platform-v2/README.md) remains available as the baseline; final V3 integration is pending.
+## Before assembly
 
-Each board folder contains the native KiCad project, schematic and PCB, a schematic-derived component CSV, and supplied Gerber/drill files. Sources and supplied fabrication files are preserved byte-for-byte; see [import-manifest.json](import-manifest.json).
+- Check the [V3 connector map](../../docs/platform-v3.md#mainboard-connectors). Both optical connectors are labelled J2 but their pin order differs.
+- Review [KiCad checks](../../docs/validation.md#v3-pcb-checks). Both peripheral layouts have open design-rule errors. The ZIPs preserve the original exports for reference.
+- Use the [V3 wiring notes](../../docs/platform-v3.md) to distinguish schematic labels from the fitted IMU and installed encoder orientation.
 
-The supplied Gerber and drill outputs are in each board’s `fabrication/supplied/` folder. V3 remains in development.
-
-Editor history, backups, local settings, old Gerber directories and unverified older STEP models from the archive were not copied into V3. Earlier V2 design files remain unchanged.
-
-V3 firmware is [unpublished](../../firmware/platform-v3/README.md). The published [Agent v2.4 firmware](../../firmware/platform-v2/agent-v2.4/README.md) is for V2 BNO086 hardware.
+The [October layouts](../archive/2026-10-29/README.md) are archived separately. The [V2 boards](../platform-v2/README.md) retain their original numbering.

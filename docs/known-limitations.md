@@ -2,9 +2,9 @@
 
 This file intentionally records unresolved items rather than hiding them.
 
-## Working V2; V3 in development
+## V3 fabrication review
 
-The author confirms V2 works, including motors, BNO086 and PAW3395. Full autonomous operation and measured positioning performance remain to be demonstrated. V3 adopts the lower-cost LSM6DSO and requires separate hardware/firmware validation.
+The [integrated mainboard](../hardware/platform-v3/mainboard/README.md) has one footprint warning. The optical and encoder projects have unresolved [KiCad design-rule findings](validation.md#v3-pcb-checks). Review these before using the fabrication exports.
 
 ## V3 motion and imaging
 
@@ -18,9 +18,9 @@ MA730 encoder testing is delayed by component-ordering issues. PAW3395 optical f
 
 The author reported three regulator failures in the 27 October component discussion. Their cause and any change to the MCU/IMU/motor-board 3.3 V distribution have not been confirmed. Working V2 bring-up must not be interpreted as resolved power reliability.
 
-## Peripheral-to-ESP32 mapping needs final system confirmation
+## V2 preliminary firmware mapping
 
-The KiCad source clearly documents each board's connector nets, but the public firmware does not assume a daughterboard-to-mainboard GPIO mapping that has not been proven from the final assembled interconnect. The preliminary firmware therefore leaves these peripheral assignments disabled by default.
+The V3 GPIO assignments and encoder orientation are in the [wiring guide](platform-v3.md). For V2, the KiCad source documents each board's connector nets, but the public firmware does not assume a daughterboard-to-mainboard GPIO mapping that has not been proven from the final assembled interconnect. The preliminary firmware therefore leaves these peripheral assignments disabled by default.
 
 ## Mainboard ADC network review item
 
