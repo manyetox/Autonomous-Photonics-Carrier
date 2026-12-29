@@ -6,6 +6,12 @@ Each carrier moves an optical component across a tabletop. The research question
 
 ## Platform V3 hardware
 
+[![Four views of the assembled V3 carrier showing the integrated mainboard, drive wheel, threaded optical post mount and underside optical-flow sensor](media/V3-assembled.jpg)](media/V3-assembled.jpg)
+
+*The assembled V3 carrier. An optical post screws into the threaded insert on top. The optical-flow sensor sits between two ball casters underneath.*
+
+### Integrated mainboard
+
 The **25 × 27 mm, six-layer mainboard** combines the ESP32, LSM6DSO IMU, TC78H651FNG dual H-bridge and NCP186 regulator. Both motors plug directly into this PCB. A PAW3395 board measures motion against the tabletop, and each wheel has its own MA730 encoder board.
 
 [Mainboard](hardware/platform-v3/mainboard/README.md) · [Optical flow](hardware/platform-v3/optical-flow/README.md) · [Wheel encoder](hardware/platform-v3/wheel-encoder/README.md) · [Wiring](docs/platform-v3.md) · [Fabrication checks](docs/validation.md#v3-pcb-checks)
